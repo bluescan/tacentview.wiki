@@ -10,3 +10,4 @@ A content view window that show all images in the folder as thumbnails. Features
 * Animated gifs.
 * Support for more dds formats (floating-point).
 * Open and save dialogs that allow you to choose locations on the filesystem.
+* Image cropping. Seems like the missing piece as we have rotate and flip already.
