@@ -18,9 +18,9 @@ Welcome to the Tacit Viewer wiki.
 * sudo apt-get install git                 # Maybe do this before smartgit (I didn't)
 * sudo apt-get install llvm                 # The compiler.
 * sudo apt-get install clang                # The compiler.
-* sudo add-apt-repository ppa:eugenesan/ppa # Adds a repo
 * sudo apt-get install clang                # The ompiler.
 * sudo apt-get install codelite                # The IDE.
 
-
-
+The Software and Updates app allows you to manage (and disable) repositories.
+* sudo add-apt-repository ppa:eugenesan/ppa # Adds a repo
+* sudo add-apt-repository --remove ppa:eugenesan/ppa # Removes a repo
