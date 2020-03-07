@@ -11,15 +11,16 @@ Welcome to the Tacit Viewer wiki.
 * Modify image cropping to allow panning at high magnifications.
 * Considering getting going on Linux/Ubuntu using CodeLite IDE. So far setup has involved these commands:
 
-sudo apt-get update
-sudo apt-get install gdebi               # Installs this gdebi thing that adds support for installing deb files.
-sudo gdebi Downloads/smartgit-19_1_7.deb # Installs smartgit, my favourite git frontend at the moment.
-sudo apt-get install git                 # Maybe do this before smartgit (I didn't)
-sudo apt-get install llvm                 # The compiler.
-sudo apt-get install clang                # The compiler.
-sudo add-apt-repository ppa:eugenesan/ppa # Adds a repo
-sudo apt-get install clang                # The ompiler.
-sudo apt-get install codelite                # The IDE.
+# Setuting up Ubuntu commands
+* sudo apt-get update
+* sudo apt-get install gdebi               # Installs this gdebi thing that adds support for installing deb files.
+* sudo gdebi Downloads/smartgit-19_1_7.deb # Installs smartgit, my favourite git frontend at the moment.
+* sudo apt-get install git                 # Maybe do this before smartgit (I didn't)
+* sudo apt-get install llvm                 # The compiler.
+* sudo apt-get install clang                # The compiler.
+* sudo add-apt-repository ppa:eugenesan/ppa # Adds a repo
+* sudo apt-get install clang                # The ompiler.
+* sudo apt-get install codelite                # The IDE.
 
 
 
