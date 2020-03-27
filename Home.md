@@ -24,3 +24,6 @@ Welcome to the Tacit Viewer wiki.
 The Software and Updates app allows you to manage (and disable) repositories.
 * sudo add-apt-repository ppa:eugenesan/ppa # Adds a repo
 * sudo add-apt-repository --remove ppa:eugenesan/ppa # Removes a repo
+
+Needed repositories
+* https://repos.codelite.org/ubuntu3/ eoan universe    # For latest codelite
