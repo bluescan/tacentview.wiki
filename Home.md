@@ -1,14 +1,13 @@
 Welcome to the Tacit Viewer wiki.
 
 # Current State
-Working on getting it going in Ubuntu. Right now it runs pretty well from the IDE. Images can be viewed, the navbar works, etc. Main issues are:
-* The thumbnails are messed up and display duplicates (something to do with the worker threads and GL tex IDs I suspect).
+Working on getting it going in Ubuntu. Right now it runs pretty well. Images can be viewed, the navbar works, etc. Main issues are:
 * Couldn't get v-sync working so put in a sleep until I figure it out (laptop was getting hot without vsync or the sleep).
-* The open file-explorer is not implemented (or whatever it's called in Ubuntu)
+* The open file-explorer (or whatever it's called in Ubuntu) is not implemented.
 * Had to disable EXR loading cuz it was crashing and looks hard to fix. I think there's an open source single-header loading library that may be good for Linux.
 * No app icon yet. Will need to look up how to add that.
 
-Eventually the goal is to have a .deb file to make installation easy. Quite a distance from that, but overall it's working fairly well. Probably the largest work was the file-io stuff and getting the image-loaders working with Clang, and that appears pretty stable so far (jpg, animated gifs, tga, hdr, and dds files all seem to load just fine). I have not attempted any save operations yet.
+Eventually the goal is to have a .deb file to make installation easy. Quite a distance from that, but overall it's working fairly well. Probably the largest work was the file-io stuff and getting the image-loaders working with Clang, and that appears pretty stable so far (jpg, animated gifs, tga, hdr, tif, and dds files all seem to load just fine). I have not attempted any save operations yet.
 
 # On the Stack
 * Current resize options are only available from the save dialogs. Considering a separate resize dialog (with lock aspect toggle).
