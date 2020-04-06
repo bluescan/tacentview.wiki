@@ -2,7 +2,6 @@ Welcome to the Tacit Viewer wiki.
 
 # Current State
 Working on getting it going in Ubuntu. Right now it runs pretty well from the IDE. Images can be viewed, the navbar works, etc. Main issues are:
-* A crash when just double-clicking the executable (I believe path-related).
 * The thumbnails are messed up and display duplicates (something to do with the worker threads and GL tex IDs I suspect).
 * Couldn't get v-sync working so put in a sleep until I figure it out (laptop was getting hot without vsync or the sleep).
 * The open file-explorer is not implemented (or whatever it's called in Ubuntu)
