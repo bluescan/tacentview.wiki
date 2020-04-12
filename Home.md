@@ -3,10 +3,8 @@ Welcome to the Tacit Viewer wiki.
 # Current State
 Working on getting it going in Ubuntu. Right now it runs pretty well. Images can be viewed, the navbar works, etc. Main issues are:
 * Couldn't get v-sync working so put in a sleep until I figure it out (laptop was getting hot without vsync or the sleep).
-* The open file-explorer (or whatever it's called in Ubuntu) is not implemented.
-* Had to disable EXR loading cuz it was crashing and looks hard to fix. I think there's an open source single-header loading library that may be good for Linux.
 
-The lion's share of the work was the file-io stuff and getting the image-loaders working with Clang. Image loading and saving appear pretty stable so far (jpg, gif, tga, hdr, tif, and dds are working).
+The lion's share of the work was the file-io stuff and getting the image-loaders working with Clang. Image loading appears pretty stable so far (jpg, gif, tga, hdr, tif, exr, and dds).
 
 # On the Stack
 * Current resize options are only available from the save dialogs. Considering a separate resize dialog (with lock aspect toggle).
