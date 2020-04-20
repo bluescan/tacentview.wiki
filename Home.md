@@ -1,10 +1,12 @@
 Welcome to the Tacit Viewer wiki.
 
 # Current State
-Working on getting it going in Ubuntu. Right now it runs pretty well. Images can be viewed, the navbar works, etc. Main issues are:
+Now works in Ubuntu quite well. Main remaining issue is:
 * Couldn't get v-sync working so put in a sleep until I figure it out (laptop was getting hot without vsync or the sleep).
 
-The lion's share of the work was the file-io stuff and getting the image-loaders working with Clang. Image loading appears pretty stable so far (jpg, gif, tga, hdr, tif, exr, and dds).
+The lion's share of the work was the file-io stuff and getting the image-loaders working with Clang. Image loading is fairly stable so far.
+
+Just added support for ico (icon files) including ones with embedded pngs. The current list of supported formats for viewing is now: tga, png, exr, dds, gif, hdr, jpg, tif, ico, and bmp.
 
 # On the Stack
 * Current resize options are only available from the save dialogs. Considering a separate resize dialog (with lock aspect toggle).
