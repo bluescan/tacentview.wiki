@@ -6,7 +6,7 @@ Now works in Ubuntu quite well. Main remaining issue is:
 
 The lion's share of the work was the file-io stuff and getting the image-loaders working with Clang. Image loading is fairly stable so far.
 
-Just added support for ico (icon files) including ones with embedded pngs. The current list of supported formats for viewing is now: tga, png, exr, dds, gif, hdr, jpg, tif, ico, and bmp.
+Just added support for ico files (including ones with embedded pngs) as well as WebP. The current list of supported formats for viewing is now: tga, png, exr, dds, gif, hdr, jpg, tif, ico, webp, and bmp.
 
 # On the Stack
 * Current resize options are only available from the save dialogs. Considering a separate resize dialog (with lock aspect toggle).
