@@ -34,3 +34,6 @@ Useful repositories. Can be installed in the Gui from the Ubuntu Software and Up
 The Software and Updates app allows you to manage (and disable) repositories.
 * sudo add-apt-repository ppa:eugenesan/ppa # Adds a repo
 * sudo add-apt-repository --remove ppa:eugenesan/ppa # Removes a repo
+
+To use WSL and allow it to create a deb file:
+* sudo update-alternatives --set fakeroot /usr/bin/fakeroot-tcp
