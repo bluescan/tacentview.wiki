@@ -12,6 +12,7 @@ Just added support for ico files (including ones with embedded pngs) as well as 
 * Current resize options are only available from the save dialogs. Considering a separate resize dialog (with lock aspect toggle).
 * Direction keys in cropping mode to move selected edge/corner around one pixel at a time.
 * Modify next and prev power-of-2 buttons to just show the value.
+* Use a faster and newer jpg loading library.
 
 # Future Possibilities
 * Have the cache support main images, not just thumbnails.
