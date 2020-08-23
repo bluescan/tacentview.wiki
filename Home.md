@@ -1,4 +1,23 @@
-Welcome to the Tacit Viewer wiki.
+Welcome to the Tacent View wiki.
+
+# Packaging zip for windows
+* Open in vscode. Configure for Release. Build the Install target.
+* Command line
+
+# Packaging deb file for Ubuntu/Debian etc
+* mkdir builddeb
+* cd builddeb
+* cmake .. -GNinja -DPACKAGE_DEB=True
+* ninja install
+
+# Creating a snap and uploading to store
+* cd Linux/snapcraft
+* snapcraft clean tacentview
+* snapcraft
+* snapcraft login
+* snapscraft upload --release=edge tacentview_1.0.14_amd64.snap
+Then manage it from the snap store.
+
 
 
 # Setting Up Ubuntu
