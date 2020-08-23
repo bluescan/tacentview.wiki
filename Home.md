@@ -16,6 +16,7 @@ Welcome to the Tacent View wiki.
 * snapcraft
 * snapcraft login
 * snapscraft upload --release=edge tacentview_1.0.14_amd64.snap
+
 Then manage it from the snap store.
 
 
