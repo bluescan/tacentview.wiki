@@ -15,6 +15,7 @@ Welcome to the Tacent View wiki.
 * snapcraft clean tacentview    // without tacentview an entire VM image is DLed.
 * snapcraft
 * sudo snap install --dangerous tacentview.snap    // To Test.
+* sudo snap remove tacentview // To remove above.
 * snapcraft login
 * snapscraft upload --release=edge tacentview_1.0.14_amd64.snap
 
