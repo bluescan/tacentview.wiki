@@ -12,7 +12,7 @@ Welcome to the Tacent View wiki.
 
 # Creating a snap and uploading to store
 * cd Linux/snapcraft
-* snapcraft clean tacentview
+* snapcraft clean tacentview    // without tacentview an entire VM image is DLed.
 * snapcraft
 * sudo snap install --dangerous tacentview.snap    // To Test.
 * snapcraft login
