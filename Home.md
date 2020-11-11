@@ -14,6 +14,7 @@ Welcome to the Tacent View wiki.
 * cd Linux/snapcraft
 * snapcraft clean tacentview
 * snapcraft
+* sudo snap install --dangerous tacentview.snap    // To Test.
 * snapcraft login
 * snapscraft upload --release=edge tacentview_1.0.14_amd64.snap
 
