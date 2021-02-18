@@ -32,6 +32,8 @@ Then manage it from the snap store.
 * sudo apt-get install clang                # The compiler.
 * sudo apt-get install lldb                 # The debugger.
 * sudo apt-get install codelite             # The IDE.
+* sudo update-alternatives --config gcc     # Set gcc as default compiler.
+* sudo update-alternatives --config clang   # Set clang as default compiler.
 
 Useful repositories. Can be installed in the Gui from the Ubuntu Software and Updates App.
 * https://repos.codelite.org/ubuntu3/ eoan universe    # For latest codelite
