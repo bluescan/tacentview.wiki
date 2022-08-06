@@ -19,8 +19,8 @@ Welcome to the Tacent View wiki.
 
 * snapcraft export-login snapcraftcreds
 * export SNAPCRAFT_STORE_CREDENTIALS=$(cat snapcraftcreds)
-* snapcraft login --with snapcraftcreds
-* snapscraft upload --release=edge tacentview_1.0.14_amd64.snap
+* snapcraft login
+* snapscraft upload --release=edge tacentview_1.0.29_amd64.snap
 
 Then manage it from the snap store.
 
