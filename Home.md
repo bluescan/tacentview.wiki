@@ -18,6 +18,7 @@ Welcome to the Tacent View wiki.
 * sudo snap remove tacentview // To remove above.
 
 * snapcraft export-login snapcraftcreds
+* export SNAPCRAFT_STORE_CREDENTIALS=$(cat snapcraftcreds)
 * snapcraft login --with snapcraftcreds
 * snapscraft upload --release=edge tacentview_1.0.14_amd64.snap
 
