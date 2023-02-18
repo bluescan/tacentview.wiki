@@ -60,7 +60,7 @@ There will be an arbitrary number of input files, a set of operations that get a
 
 There is not necessarily a one-to-one mapping between input files and output files. For example, generating a contact-sheet would have many inputs, but only one output. Conversely, extracting frames from an image would have one input file, and many outputs. The input files are specified explicitly, the output files are implicit with options to control the naming and format.
 
-By default, if there are no operations, the viewer opens the first file/directory in the GUI. Here's an example of specifying input files. The order may or may not be important. For example, when generating a contact sheet order is important.
+Here's an example of specifying input files. The order may or may not be important. For example, when generating a contact sheet order is important.
 
 `viewer.exe @filelist.txt landscape.jpg building.png`
 
@@ -79,13 +79,16 @@ Operations are specified using the operation option: --op (-o) followed by one o
 * rotate
 * multalpha
 
-These options get specified after --op. One per --op. Order is important. The parameters for each operation have defaults that may be modified with other command-line options. Here's an example of specifying a colour quantize followed by a rotation.
+These options get specified after --op. One per --op. Order is important. Here's an example of specifying a colour quantize followed by a rotation.
 
 `viewer.exe landscape.jpg --op quantize --op rotate`
 
-Duplicate operations may be performed, but generally you are better off running another processing step separately. There is no mechanism for specifying different parameters for the same operation. For example, when adjusting brightness, you get to specify the brigtness delta/percent, and it will use that same amount if you applied brightness again.
+For specifying different operation parameters you may include them as a comma-delimited list inside brackets. For example, when adjusting brightness, you get to specify the brigtness delta/percent.
 
-Output files generally keep the same basename of the corresponding input file. You can either specify the type of all output files or keep the same type/extension as the input files. If keeping, you may either have it overwrite existing files with the same name silently, or generate new filenames until one is available to be saved. The following options are available. The ones that take no arguments are just boolean flags.
+`viewer.exe landscape.jpg -op brightness(+12%) -op rotate(fill,8.2) --filetype tga`
+
+Output files generally keep the same basename of the corresponding input file. You can either specify the type of all output files or keep the same type/extension as the input files. If keeping, you may either have it overwrite existing files with the same name silently, or generate new filenames until one is available to be saved.
+The following options are available. The ones that take no arguments are just boolean flags.
 * --keeptype
 * --overwrite
 * --filetype type
@@ -93,14 +96,6 @@ Output files generally keep the same basename of the corresponding input file. Y
 * --outfile filename (only for situations where a single output file is generated. eg. Extracting a single image from an animation, only processing a single input file, generating a contact-sheet/flipbook image.)
 * --dependencies mode (mode is sidecar, modonly, none)
 
-Finally, the majority of options are for controlling the parameters for the various operations and for how to generate the various output files. For example, if --filetype gif was specified, there are numerous ways to generate a gif including quantization method, palette size, whether to encode transparency etc. Most of the filetypes have at least some parameters that may be controlled to genereate output.
+By default, if there is no output specified (no keeptype, no filetype, and no outfile), the viewer opens the first file/directory in the GUI.
 
-* --rotangle
-* --rotmode mode
-* --quanmode mode
-* --rescanvas NNNxNNN
-* --resimage NNNxNNN
-* --resflip NNNxNNN
-* --frame N (use multiple times to specify multiple frames)
-* --contrast +-N%
-* --brightness +-N%
+Finally, the majority of options are for controlling the parameters for how to generate the various output files. For example, if --filetype gif was specified, there are numerous ways to generate a gif including quantization method, palette size, whether to encode transparency etc. Most of the filetypes have at least some parameters that may be controlled to genereate output.
