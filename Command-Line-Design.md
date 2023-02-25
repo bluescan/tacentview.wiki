@@ -15,15 +15,15 @@ Here's an example of specifying input files. The order may or may not be importa
 Operations are divided into two flavours: standard and extended. The former work my modifying a particular image without other dependencies. A one-to-one mapping of input image to output. Things like cropping, resizing, quantizing, etc fall into this category. The extended operations are ones that do not modify the input images, but rather use them to generate a new image or images. This includes extracting frames, generating a flipbook image, or combining multiple images into one multi-page or animated image.
 
 Standard Operations are specified using the operation option: --op (-o) followed by one of the following operations. They are applied in the order specified.
-* quantize
-* resizeimage
-* resizecanvas
-* levels
-* contrast
-* brightness
+* resize
+* canvas
 * crop
 * flip
 * rotate
+* levels
+* contrast
+* brightness
+* quantize
 * multalpha
 
 These options get specified after --op. One per --op. Order is important. Here's an example of specifying a colour quantize followed by a rotation.
