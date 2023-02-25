@@ -1,6 +1,6 @@
 # Design Notes on Commandline Options
 
-At the time of writing, nothing below is implemented. These are just thoughts on what could be implemented over time to make Tacent View usable in build pipelines or for patch processing of large numbers of files.
+These are just thoughts on what could be implemented over time to make Tacent View usable in build pipelines or for patch processing of large numbers of files.
 
 First, there will be no interactivity when executing these options so calls can be made in pipelines without needing further input. Operations will either succeed or not. When batch processing many files, there will be options allow checking if the operation needs to be recalculated or if the current output files already represents the completed operation. This is optional and when enabled accomplished by saving a sidecar file along with the processed image. This sidecar file includes the information specifying what the current output file represents (what operations were performed, when, and what the input file and modification date were). With this information the tool can decide whether it needs to redo the operation or not.
 
@@ -12,13 +12,12 @@ Here's an example of specifying input files. The order may or may not be importa
 
 `viewer.exe @filelist.txt landscape.jpg building.png`
 
-Operations are specified using the operation option: --op (-o) followed by one of the following operations:
+Operations are divided into two flavours: standard and extended. The former work my modifying a particular image without other dependencies. A one-to-one mapping of input image to output. Things like cropping, resizing, quantizing, etc fall into this category. The extended operations are ones that do not modify the input images, but rather use them to generate a new image or images. This includes extracting frames, generating a flipbook image, or combining multiple images into one multi-page or animated image.
+
+Standard Operations are specified using the operation option: --op (-o) followed by one of the following operations. They are applied in the order specified.
 * quantize
 * resizeimage
 * resizecanvas
-* extract (extract one or more frames from an animated image).
-* flipbook (create a single flipbook image from a collection of individual frame images).
-* combine (create an animated image from a collection of individual frame images).
 * levels
 * contrast
 * brightness
@@ -34,6 +33,14 @@ These options get specified after --op. One per --op. Order is important. Here's
 For specifying different operation parameters you may include them as a comma-delimited list inside brackets. For example, when adjusting brightness, you get to specify the brigtness delta/percent.
 
 `viewer.exe landscape.jpg -op brightness(+12%) -op rotate(fill,8.2) --filetype tga`
+
+The extended operations are extract, flipbook, and combine. You may only use one of these at a time on the command line. If you need to chain them, call the tool again. These operations are also mutually exclusing with standard operations. This allows standard operations to run with less memory requirements as only one image needs to be loaded at a time.
+* --extract (extract one or more frames from an animated image).
+* --flipbook (create a single flipbook image from a collection of individual frame images).
+* --combine (create an animated image from a collection of individual frame images).
+Extract takes a single argument specifying which frame numbers to extract from the input images. eg. --extract (3,8,22)
+Flipbook takes in parameters to specify the resolution of individual frames, how to resample them, etc.
+Combine also takes in parameters to specify the resolution of individual frames, how to resample them, etc.
 
 Output files generally keep the same basename of the corresponding input file. You can either specify the type of all output files or keep the same type/extension as the input files. If keeping, you may either have it overwrite existing files with the same name silently, or generate new filenames until one is available to be saved.
 The following options are available. The ones that take no arguments are just boolean flags.
