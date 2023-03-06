@@ -6,11 +6,12 @@ All per-image operations are fully functional. Saving to any supported type is f
 Tacent View 1.0.36 in CLI Mode. Call with --help for instructions.
 tacentview Version 1.0.36 by Tristan Grimmer
 
-USAGE: tacentview.exe [options] [inputfiles] 
+USAGE: tacentview [options] [inputfiles] 
 
 Options:
 --autoname -a           : Autogenerate output file names
 --cli -c                : Use command line mode (required when using CLI)
+--earlyexit -e          : Early exit / no skipping
 --help -h               : Print help/usage information
 --intype -i arg1        : Input file type(s)
 --op arg1               : Operation
@@ -329,18 +330,13 @@ These are case-insensitive. False is the result otherwise.
 OUTPUT IMAGES
 -------------
 The output files are generated based on the input files and chosen operations.
-The extract, flipbook, and combine operations consume the current set of input
-images when they create their output images. Extract creates one or more new
-images. Flipbook and combine create a single new image. All other operations
-work on each image separately.
-
-The type of the output images is specified with the --outtype option. If no
-outtype is specified the default is tga.
+The type of the output images is specified with --outtype type. The short
+version -o may also be used. If no outtype is specified the default is tga.
 Supported output file types: tga png jpg gif webp qoi apng bmp tif 
 
-In cases where the input images are processed and not consumed, the output
-filename matches the input filename except that the extension/type may be
-different. Eg. Seascape.jpg would save as Seascape.tga if the outtype was tga.
+The output filename matches the input filename except that the extension/type
+may be different. Eg. Seascape.jpg would save as Seascape.tga if the outtype
+was tga.
 
 By default if an output file already exists, it is not overwritten. To allow
 overwrite use the --overwrite (-w) flag. To have the tool try a different
@@ -411,6 +407,15 @@ indicates which is the default.
         files. Interpreted as compression strength for non-lossy. Larger values
         compress more but images take longer to generate.
   dur:  Frame duration override, -1* means no override. Otherwise units are ms.
+
+EXIT CODE
+---------
+The return error code is 0 for success and 1 for failure. For 0 to be returned
+every specified image must be successfully loaded, processed, and saved. A
+failure in any step for any image results in an error. By default processing
+continues to the next image even on a failure. If the --earlyexit (-e) flag is
+set, processing stops immediately on any failure. Either way, any failure
+returns a non-zero exit code.
 ```
 
 # CLI Design Notes
