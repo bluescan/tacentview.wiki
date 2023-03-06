@@ -1,6 +1,6 @@
 # CLI Current Progress
 
-All per-image operations are fully functional. Saving to any supported type is functional. The current state is best communicated by a printout of the CLI usage instructions (--help):
+All per-image operations are fully functional. Saving to any supported type is functional. Extract, flipbook, and combine operations are not yet implemented. These are the operations that do not have a one-to-one mapping of inpot image to output image. The current state is best communicated by a printout of the CLI usage instructions (--help):
 
 ```
 Tacent View 1.0.36 in CLI Mode. Call with --help for instructions.
