@@ -1,12 +1,13 @@
 # CLI Current Progress
 
-All per-image operations are fully functional. Saving to any supported type is functional. Extract, flipbook, and combine operations are not yet implemented. These are the operations that do not have a one-to-one mapping of input image to output image. The current state is best communicated by a printout of the CLI usage instructions (--help):
+All per-image operations are fully functional. Saving to any supported type is functional. The current state is best communicated by a printout of the CLI usage instructions (--help):
 
 ```
-Tacent View 1.0.36 in CLI Mode. Call with --help for instructions.
-tacentview Version 1.0.36 by Tristan Grimmer
 
-USAGE: tacentview [options] [inputfiles] 
+Tacent View 1.0.40 in CLI Mode. Use --help for details.
+tacentview Version 1.0.40 by Tristan Grimmer
+
+USAGE: tacentview.exe [options] [inputfiles] 
 
 Options:
 --autoname -a           : Autogenerate output file names
@@ -26,6 +27,8 @@ Options:
 --paramsTGA arg1 arg2   : Save parameters for TGA  files
 --paramsTIFF [3 args]   : Save parameters for TIFF files
 --paramsWEBP [3 args]   : Save parameters for WEBP files
+--po arg1               : Post operation
+--skipunchanged -k      : Don't save unchanged files
 --syntax -s             : Print syntax help
 --verbosity -v arg1     : Verbosity from 0 to 2
 
@@ -60,50 +63,75 @@ extension (tif and tiff). The extension is not specified, the type is.
 Use the --intype (-i) option to specify an input type. You may have more than
 one -i to process multiple types. No -i means all supported types.
 
-Supported input file types: tga png jpg gif webp qoi dds ktx ktx2 astc exr hdr 
-apng bmp ico tif 
+Supported input file types: tga png jpg gif webp qoi dds ktx ktx2 astc pkm exr 
+hdr apng bmp ico tif 
 These cover file extensions: tga png jpg jpeg gif webp qoi dds ktx ktx2 astc 
-exr hdr rgbe apng bmp ico tif tiff 
+atc pkm exr hdr rgbe apng bmp ico tif tiff 
 
 OPERATIONS
 ----------
-Operations are specified using --op opname[arg1,arg2]
-There most be no spaces between arguments. The operations get applied in the
-order they were specified on the command line. Default argument values are
-specified with an asterisk. Optional argumets are marked with an asterisk.
-When either optional arguments are not provided or * is entered, the default
-value is used. eg. --op zap[a,b,c*,d*] may be called with --op zap[a,b] which
-would do the same thing as --op zap[a,b,*,*]. If the operation has all optional
-arguments you may include an empty arg list with [] or leave it out. For
-example if zap[*a,b*] you may call with --op zap[] or just --op zap as well.
+Operations are specified using --op opname[arg1,arg2,...]
+There must be no spaces between arguments. The operations get applied in the
+order they were specified on the command line. The full sequence of operations
+is applied to each and every input image. Optional arguments are denoted with
+an asterisk and do not need to be supplied. When either optional arguments are
+not provided or * is entered, the default value is used -- look for the
+asterisk in the argument description. eg. --op zap[a,b,c*,d*] may be called
+with --op zap[a,b] which would do the same thing as --op zap[a,b,*,*]. If the
+operation has all optional arguments you may include an empty arg list with []
+or leave it out. Eg. zap[*a,b*] may be called with --op zap[] or just --op zap.
 
---op resize[wid,hgt,filt*,edge*]
+--op pixel[x,y,col,chan*]
+  Sets the pixel at (x,y) to the colour supplied. The chan argument lets you
+  optionally select which pixel colour channels should be modified. You may
+  choose any combination of RGBA colour channels.
+  x:    The pixel x coordinate. 0* is the first/leftmost pixel. Specifying -1
+        will be the pixel at the far right regardless of image width. A -2
+        represents the second to last pixel on the right. Using negatives this
+        way is handy since not all processed images are required to have the
+        same width. 
+  y:    The pixel y coordinate. 0* is the first pixel on the bottom. Specifying
+        -1 will be the pixel at the image top regardless of image height. A -2
+        represents the second to last pixel from the top. Using negatives this
+        way is handy since not all processed images are required to have the
+        same height.
+  col:  Pixel colour. Specify the colour using a hexadecimal in the form
+        #RRGGBBAA, a single integer spread to RGBA, or a predefined name:
+        black*, white, grey, red, green, blue, yellow, cyan, magenta, or trans
+        (transparent black).
+  chan: Colour channels to set. The channels are specified with any combination
+        of the letters RGBA or rgba. Default is RGBA*. At least one
+        valid channel should be specified otherwise the default is used. Eg. RG
+        sets the red and green channels. abG sets alpha, blue, and green.
+
+--op resize[w,h,filt*,edge*]
   Resizes image by resampling. Allows non-uniform scale.
-  wid:  Width. An int in range [4, 32768], 0*, or -1. If set to 0 or -1 it
+  w:    Width. An int in range [4, 65536], 0*, or -1. If set to 0 or -1 it
         preserves the aspect ratio by using the height and original aspect.
-  hgt:  Height. An int in range [4, 32768], 0*, or -1. If set to 0 or -1 it
+  h:    Height. An int in range [4, 65536], 0*, or -1. If set to 0 or -1 it
         preserves the aspect ratio by using the width and original aspect.
   filt: Resample filter. Default is bilinear*. Only used if dimensions changed
         for the image being processed. See below for valid filter names.
   edge: Edge mode. Default is clamp*. Only used if dimensions changed for the
         image being processed. See note below for valid edge mode names.
 
---op canvas[wid,hgt,anc*,fill*,ancx*,ancy*]
+--op canvas[w,h,anc*,fill*,ancx*,ancy*]
   Resizes image by modifying the canvas area of the image. You specify the new
   width and height. Vertical or horizontal letterboxes may be needed. This
   operation does not perform resampling.
-  wid:  Width. An int in range [4, 32768], 0*, or -1. If set to 0 or -1 it
+  w:    Width. An int in range [4, 65536], 0*, or -1. If set to 0 or -1 it
         preserves the aspect ratio by using the height and original aspect.
-  hgt:  Height. An int in range [4, 32768], 0*, or -1. If set to 0 or -1 it
+  h:    Height. An int in range [4, 65536], 0*, or -1. If set to 0 or -1 it
         preserves the aspect ratio by using the width and original aspect.
   anc:  Anchor. One of tl, tm, tr, ml, mm*, mr, bl, bm. br. These are
         abbreviations for top-left, top-middle, top-right, etc.
-  fill: Fill colour. If letterboxes needed this is their colour. Either specify
-        with a hex in form #RRGGBBAA or use one of the predefined colours:
-        black*, white, grey, red, green, blue, yellow, cyan, magenta, or trans.
-  ancx: Explicit anchor X position. An int in range [-1*, 32768]. If -1 used
+  fill: Fill colour. If letterboxes needed this is their colour. Specify the
+        colour using a hexadecimal in the form #RRGGBBAA, a single integer
+        spread to RGBA, or a predefined name: black*, white, grey, red, green,
+        blue, yellow, cyan, magenta, or trans (transparent black).
+  ancx: Explicit anchor X position. An int in range [-1*, 65536]. If -1 used
         the anc argument above takes priority.
-  ancy: Explicit anchor Y position. An int in range [-1*, 32768]. If -1 used
+  ancy: Explicit anchor Y position. An int in range [-1*, 65536]. If -1 used
         the anc argument above takes priority.
 
 --op aspect[asp,mode,anc*,fill*,ancx*,ancy*]
@@ -115,16 +143,17 @@ example if zap[*a,b*] you may call with --op zap[] or just --op zap as well.
         components are 16*:9*. These are also used if numbers <= 0 are input.
   mode: Mode when resizing. Accepts crop* or letter. In crop mode some of the
         image pixels may be cropped to get the correct aspect. In letterbox
-        mode al the image pixels are guaranteed to be kept, but it may be
+        mode all the image pixels are guaranteed to be kept, but it may be
         necessary to add either horizontal or vertical letterboxes (not both).
   anc:  Anchor. One of tl, tm, tr, ml, mm*, mr, bl, bm. br. These are
         abbreviations for top-left, top-middle, top-right, etc.
-  fill: Fill colour. If letterboxes needed this is their colour. Either specify
-        with a hex in form #RRGGBBAA or use one of the predefined colours:
-        black*, white, grey, red, green, blue, yellow, cyan, magenta, or trans.
-  ancx: Explicit anchor X position. An int in range [-1*, 32768]. If -1 used
+  fill: Fill colour. If letterboxes needed this is their colour. Specify the
+        colour using a hexadecimal in the form #RRGGBBAA, a single integer
+        spread to RGBA, or a predefined name: black*, white, grey, red, green,
+        blue, yellow, cyan, magenta, or trans (transparent black).
+  ancx: Explicit anchor X position. An int in range [-1*, 65536]. If -1 used
         the anc argument above takes priority.
-  ancy: Explicit anchor Y position. An int in range [-1*, 32768]. If -1 used
+  ancy: Explicit anchor Y position. An int in range [-1*, 65536]. If -1 used
         the anc argument above takes priority.
 
 --op deborder[col*,chan*]
@@ -132,10 +161,11 @@ example if zap[*a,b*] you may call with --op zap[] or just --op zap as well.
   image to see if all rows or columns have the same test-colour and decides
   whether to remove or not. You may check any combination of RGBA colour
   channels. You may retrieve the test-colour from the image itself.
-  col:  Test colour. Either specify with a hex in form #RRGGBBAA or use one of
-        the predefined colours: black*, white, grey, red, green, blue, yellow,
-        cyan, magenta, or trans. The default* is to get the colour from the
-        origin of the image being processed. This is the bottom-left pixel.
+  col:  Test colour. Specify the colour using a hexadecimal in the form
+        #RRGGBBAA, a single integer spread to RGBA, or a predefined name:
+        black, white, grey, red, green, blue, yellow, cyan, magenta, or trans
+        (transparent black). The default* is to get the colour from the origin
+        of the image being processed. This is the bottom-left pixel.
   chan: Colour channels to test. You may test the border by looking only for
         matches in particular colour channels. These are specified with any
         combination of the letters RGBA or rgba. Default is RGBA*. At least one
@@ -161,9 +191,10 @@ example if zap[*a,b*] you may call with --op zap[] or just --op zap as well.
   mh:   The max y of the upper-right extent of the crop area OR the new image
         height if in rel mode. Included in final pixels. Defaults to 3* in
         absolute mode or 4* in relative mode. Both defaults result in a 4x4.
-  fill: Fill colour. Either specify with a hex in form #RRGGBBAA or use one of
-        the predefined colours: black, white, grey, red, green, blue, yellow,
-        cyan, magenta, or trans*. Trans is transparent-black.
+  fill: Fill colour. Specify the colour using a hexadecimal in the form
+        #RRGGBBAA, a single integer spread to RGBA, or a predefined name:
+        black, white, grey, red, green, blue, yellow, cyan, magenta, or
+        trans* (transparent black).
 
 --op flip[mode*]
   Flips an image either horizontally or vertically.
@@ -183,9 +214,9 @@ example if zap[*a,b*] you may call with --op zap[] or just --op zap as well.
         specify in radians include the letter 'r' after the value. eg. -1.2r.
         Negatives rotate clockwise. For exact 90 and 180 degree rotations the
         following strings should be used so it uses a faster exact algorithm:
-          For 90 Degree Anticlockwise :  90  90.0 acw ccw
-          For 90 Degree Clockwise     : -90 -90.0 cw
-          For 180 Degree Rotation     : 180 180.0
+        For 90 Degree Anticlockwise :  90  90.0 acw ccw
+        For 90 Degree Clockwise     : -90 -90.0 cw
+        For 180 Degree Rotation     : 180 180.0
   mode: Rotation mode. One of fill, crop*, or resize. Fill mode will result in
         larger images and the fill-colour is used because the image bounds get
         rotated outside of the original area. Preserves all image content. Crop
@@ -205,9 +236,10 @@ example if zap[*a,b*] you may call with --op zap[] or just --op zap as well.
         used to restore image size after rotation. Specifying none* here uses
         a special upsample method that produces sharper results. Using box
         filter here is also a good choice. See below for valid filter names.
-  fill: Fill colour. Only used if mode was fill. Either specify with a hex in
-        form #RRGGBBAA or use one of the predefined colours: black*, white,
-        grey, red, green, blue, yellow, cyan, magenta, or trans.
+  fill: Fill colour. Only used if mode was fill. Specify the colour using a
+        hexadecimal in the form #RRGGBBAA, a single integer spread to RGBA, or
+        a predefined name: black*, white, grey, red, green, blue, yellow, cyan,
+        magenta, or trans (transparent black).
 
 --op levels[bp,mp,wp,obp,owp,fram*,chan*,alg*]
   Adjusts image levels in a manner similar to photo-editing software. You
@@ -310,22 +342,149 @@ example if zap[*a,b*] you may call with --op zap[] or just --op zap as well.
         blend mode default is RGBA*. For spread mode the single-channel default
         is R. Channels are specified with any combination of the letters RGBA
         or rgba.
-  col:  Colour. Only used if mode is blend or set. Either specify with a hex in
-        form #RRGGBBAA or use one of the predefined colours: black*, white,
-        grey, red, green, blue, yellow, cyan, magenta, or trans. You can also
-        specify a single integer that gets used for all RGBA components. The
-        default value is black* full alpha.
+  col:  Colour. Only used if mode is blend or set. Specify the colour using a
+        hexadecimal in the form #RRGGBBAA, a single integer spread to RGBA, or
+        a predefined name: black*, white, grey, red, green, blue, yellow, cyan,
+        magenta, or trans (transparent black).
   As an example, the command --op channel will create an image with
   pre-multiplied alphas. The blended in background will be black and the alpha
   will be 255 for all pixels.
 
+--op swizzle[rgba*]
+  The swizzle operation allows you to manipulate the RGBA channels of an image
+  and swap, duplicate, clear or set them. You can basically take the existing
+  channels and rearrange them as you see fit.
+  rgba: This is the destination mapping used by the swizzle. It is always in
+        the order RGBA. It is made of the characters R, G, B, A, 0, 1, and *.
+        The characters are case-insensitive so r, g, b, and a may also be used.
+        The asterisk means automatic channel selection. 0 means the channel is
+        set to 0 for all pixels. 1 means the channel is set to full for all
+        pixels. R means the destiniation channel is taken from the original red
+        channel. Similarly for G, B, and A. You do not need to specify all four
+        characters if you want the remaining ones to be defaulted to their
+        corresponding source channel. This is what the asterisk does.
+        The default is **** which is the same as RGBA, both of which leave the
+        image unmodified.
+  Example 1: --op swizzle[BGR] will swap the red and the blue channels. In
+  order, the new red channel gets the original blue channel, the green gets
+  green, and the new blue channel gets red. This is the same as swizzle[B*R]
+  and is also the same as swizzle[B*R*]. The asterisks just grab the
+  corresponding original channel.
+  Example 2: --op swizzle[***1] keeps the colours the same but sets the alpha
+  to full for all pixels. This is the same as swizzle[RGB1].
+  Example 3: --op swizzle[0] clears the red channel. Same as [0GBA] and [0***]
+  Example 4: --op swizzle[GGG1] places the original green channel in the new
+  red, green and blue channels. It also sets the alpha to full (opaque).
+
+--op extract[frms*,sdir*,base*]
+  Extracts frames from a multiframe or animated image. Specify the frame
+  numbers to extract, the base filename, and the directory to put them in. The
+  output type is specified using -o or --outtype and the output parameters are
+  specified using the --paramsTYPE options. See below.
+  frms: The frame numbers to extract in range format. In this format you may
+        specify multiple ranges separated by a + or U character. A ! means
+        exclusive and a - (hyphen) specifies a range. The default is to extract
+        all* frames. For example, --op extract[0-2+!4-6+!7-10!] will extract
+        frames 0,1,2,5,6,8,9. This is the same as --op extract[0-2+5-6+8-9]
+        If the image being processed does not have enough frames for the
+        specified range, those frame files will not be created.
+  sdir: The sub-directory, relative to the directory the image is in, to place
+        the extracted frames. If the sub-directory does not exist, it is
+        created for you. Defaults to a directory called Saved*.
+  base: The base filename used when saving extracted frames. Defaults* to the
+        base filename of the input image. The final filename will be of the
+        form Basename_NNN.ext where NNN is the frame number and ext is the
+        extension.
+  Example 1: --op extract[0-4!] will extract 4 frames (0, 1, 2, and 3) and
+  save them to a folder called Saved with names Base_001.tga, Base_002, and
+  Base_002.tga.
+
 Supported filters: nearest box bilinear bicubic bicubic_catmullrom 
 bicubic_mitchell bicubic_cardinal bicubic_bspline lanczos_narrow lanczos 
 lanczos_wide none 
+
 Supported edge modes: clamp wrap 
-For boolean arguments you may use "true", "t", "yes", "y", "on", "enable",
+
+Boolean arguments: You may use "true", "t", "yes", "y", "on", "enable",
 "enabled", "1", "+", and strings that represent non-zero integers as true.
 These are case-insensitive. False is the result otherwise.
+
+POST OPERATIONS
+---------------
+Post operations are specified using --po opname[arg1,arg2,...]
+These are operations that take more than a single image as input. They are
+separated out into a different pass for efficiency -- if we were to do these as
+regular inline operations (--op) we would need to have all input images in
+memory at the same time. The post-op pass still uses the _same_ set of input
+images and it runs after all normal operations have completed. If a regular
+operation modifies any of the input files, the modified file(s) are used as
+input to the post operation. If a normal operation generates a new file not
+included in the inputs, the new file is not used by the post operation.
+
+--po combine[durs*,sdir*,base*]
+  Combines multiple input images into a single animated image. The output file
+  type must support animation or be able to store multiple sub-images / pages.
+  Supported animated types: gif webp apng tif 
+  Input images must be all the same dimensions. Use normal operations to resize
+  the source images beforehand if necessary. This can be done in a single
+  command if you don't mind overwriting your existing source files with the
+  --overwrite flag (see below), or do it as two passes.
+  durs: Durations for each frame specified in milliseconds. The syntax is a
+        sequence of frame-interval:duration pairs separated by + or a U. Frame
+        numbers start at 0. If more than one interval overlaps the same frame
+        the last overlapping interval-pair is used for the duration. A ! char
+        (bang) means exclusive and a hyphen specifies a range. The default
+        duration for all frames is 33*. If a frame interval is not specified,
+        the supplied duration applies to all frames. For example, if you are
+        combining 100 images these are equivalent: combine[], combine[*],
+        combine[33], and combine[0-99:33]. To create a 2 second pause on (zero-
+        based) frame 10 only: combine[10:2000]. To set the first 3 frames to
+        100ms, frame 6 to 16ms, and frame 10, 11, 12 to 1.1s, the following
+        could be used: [0-2:100+6:16+10-12:1100]
+  sdir: The sub-directory, relative to the current directory, to place the
+        combined image in. If the sub-directory does not exist, it is created
+        for you. Defaults to a directory called Combined*.
+  base: The base filename (not including the extension) used when saving the
+        combined image. Defaults* to Combined_YYYY-MM-DD-HH-MM-SS_NNN where
+        NNN is the number of frames. The final filename will include the
+        correct extension based on the output image type.
+  Example 1: -o webp --po combine[0-24:100+50-74:200,OutDir,Animated] creates a
+  file called Animated.webp with the first 25 frames each lasting 1/10 second,
+  the next 25 at 30fps, the 25 after at 1/5 second, and the remainder at 33ms.
+
+--po contact[cols*,rows*,sdir*,base*]
+  Creates a single contact sheet image (AKA flipbook) from multiple input
+  images. You may specify the number of columns and rows or let the operation
+  determine it automatically for you based on the number of input images.
+  Input images must be all the same dimensions. Use normal operations to resize
+  the source images beforehand if necessary. This can be done in a single
+  command if you don't mind overwriting your existing source files with the
+  --overwrite flag (see below), or do it as two passes. The final output image
+  width will always be the frame width times the number of columns and the
+  height will be the frame height times the number of rows. If any input image
+  has a transparency, the final image will have transparency (assuming the
+  output format supports it). When blank pages are needed they are filled with
+  either opaque black (if no transparency) or transparent black (if there is).
+  Pages start at the top-left, one line at a time, from left to right.
+  cols: Specify the number of columns you want in the contact sheet. This value
+        should be bigger or equal to 0*. When set to 0 (the default) it will
+        be computed for you based on the number of rows entered so that all
+        input frames will be included. If rows is also 0, both cols and rows
+        will be computed for you so that there are enough pages for all input
+        images. If both are set and their product is less than the number of
+        input images, not all imput images will be in the contact sheet.
+  rows: The number of rows. Behaves similarly to cols above.
+  sdir: The sub-directory, relative to the current directory, to place the
+        contact-sheet image in. If the sub-directory does not exist, it is
+        created for you. Defaults to a directory called Contact*.
+  base: The base filename (not including the extension) used when saving the
+        contact image. Defaults* to Contact_YYYY-MM-DD-HH-MM-SS_NNxMM where
+        NN is the number of columns and MM is the number of rows. The final
+        filename will have an extension based on the output image type.
+  Example 1: -o tga --po contact[10,5,*,Sheet]
+  will create a contact sheet image called Sheet.tga in a directory called
+  Contacts. The tga file will be 10 columns by 5 rows. Assuming there are at
+  least 50 input images, every page will have an image in it.
 
 OUTPUT IMAGES
 -------------
@@ -338,11 +497,17 @@ The output filename matches the input filename except that the extension/type
 may be different. Eg. Seascape.jpg would save as Seascape.tga if the outtype
 was tga.
 
-By default if an output file already exists, it is not overwritten. To allow
-overwrite use the --overwrite (-w) flag. To have the tool try a different
-filename if it aready exists, use the --autoname (-a) flag. It will append the
-string _NN to the name where NN is a number that keeps incrementing until no
-existing file is found.
+If an output file already exists, it is not overwritten. To allow overwrite use
+the --overwrite (-w) flag. To have the tool try a different filename if it
+aready exists, use the --autoname (-a) flag. It will append the string _NNN to
+the name where NNN is a number that keeps incrementing until no existing file
+is found.
+
+By default if no modifications are made to an input file, the file is still
+saved. This is so easy batch conversions from one type to another may be
+performed. Sometimes you may not want to save unmodified files. An example of
+this is using the extract operation by itself. If you don't want the unmodified
+input image saved, specify -k or --skipunchanged on the command line.
 
 OUTPUT PARAMETERS
 -----------------
@@ -362,14 +527,17 @@ indicates which is the default.
 
 --paramsGIF bpp qan loop alp dur dith filt samp
   bpp:  Bits per pixel from 1 to 8*. Results in palette colours from 2 to 256.
+        If the GIF has transparency, one less colour can be represented.
   qan:  Quantization method for palette generation.
         fixed:   Use a fixed colour palette for the chosen bpp. Low quality.
         spatial: Use scolorq algorithm. Slow but good for 32 colours or fewer.
         neu:     Use neuquant algorithm. Good for 64 colours or more.
         wu*:     Use XiaolinWu algorithm. Good for 64 colours or more.
   loop: Times to loop for animated GIFs. Choose 0* to loop forever. 
-  alp:  Alpha threshold. Choose -1 for opaque(*). Otherwise in [0, 255] and
-        if pixel alpha <= threshold the pixel is transparent.
+  alp:  Alpha threshold. Set to 255 to force opaque. If in [0, 255) a pixel
+        alpha <= threshold results in a transparent pixel. Set to -1(*) for
+        auto-mode where a threshold of 127 if used if image is not opaque -- if
+        image is opaque the resultant GIF will be opaque.
   dur:  Frame duration override, -1* means no override. Otherwise in 1/100 s.
   dith: Dither level. Value in range 0.0 to 2.0+. Only applies to spatial
         quantization. 0.0* means auto-determine a good value for the current
