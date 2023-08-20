@@ -1,3 +1,10 @@
+# Table Of Contents
+* [Home][HomeTag]
+* [Distribution][DistributionTag]
+
+[HomeTag]: https://github.com/bluescan/tacentview/wiki/Home
+[DistributionTag]: https://github.com/bluescan/tacentview/wiki/Distribution
+
 # Tacent Table Of Contents
 * [Home][hometag]
 * [Build][buildtag]
