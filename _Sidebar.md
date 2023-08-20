@@ -7,4 +7,4 @@
 [HomeTag]: https://github.com/bluescan/tacentview/wiki/Home
 [RoadmapTag]: https://github.com/bluescan/tacentview/wiki/Roadmap
 [DistributingTag]: https://github.com/bluescan/tacentview/wiki/Distributing
-[QuantizationTag]: https://github.com/bluescan/tacentview/wiki/Quantiation
+[QuantizationTag]: https://github.com/bluescan/tacentview/wiki/Quantization
