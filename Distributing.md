@@ -1,16 +1,16 @@
 This page is here so I don't forget the commands needed to build and distribute a new _Tacent View_ release. It's a guide rather than precice steps, plus a few command lines that often need slight tweaks.
 
-# Packaging zip for windows
+## Packaging zip for windows
 * Open in vscode. Configure for Release. Build the Install target.
 * Command line
 
-# Packaging deb file for Ubuntu/Debian etc
+## Packaging deb file for Ubuntu/Debian etc
 * mkdir builddeb
 * cd builddeb
 * cmake .. -GNinja -DPACKAGE_DEB=True
 * ninja install
 
-# Creating a snap and uploading to store
+## Creating a snap and uploading to store
 * cd Linux/snapcraft
 * snapcraft clean tacentview    // without tacentview an entire VM image is DLed.
 * snapcraft
@@ -24,7 +24,7 @@ This page is here so I don't forget the commands needed to build and distribute 
 
 Then manage it from the snap store.
 
-# Setting Up Ubuntu
+## Setting Up Ubuntu
 * sudo apt-get update
 * sudo snap install snapcraft --classic
 * sudo snap install multipass
