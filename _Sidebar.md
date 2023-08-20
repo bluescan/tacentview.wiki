@@ -11,4 +11,4 @@
 [DistributingTag]: https://github.com/bluescan/tacentview/wiki/Distributing
 [QuantizationTag]: https://github.com/bluescan/tacentview/wiki/Quantization
 [PVRTCTag]: https://github.com/bluescan/tacentview/wiki/PVR-TC
-[RotationTag]: https://github.com/bluescan/tacentview/wiki/3-Shears-Rotation
+[RotationTag]: https://github.com/bluescan/tacentview/wiki/Three-Shears-Rotation
