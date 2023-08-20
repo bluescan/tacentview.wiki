@@ -1,4 +1,4 @@
-Welcome to the Tacent View wiki.
+Welcome to the Tacent View wiki. This is a place where 'larger' thoughts regarding _Tacent View_ can be found. Generally the pages here are more than just issues. Look to the sidebar on the right for a Table of Contents.
 
 # Roadmap
 * Copy/paste images from clipboard. **DONE**
