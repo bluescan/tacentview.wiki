@@ -14,7 +14,7 @@ There are a few things I really like about this format.
 * It specifies coordinate systems in a clean way.
 * It supports user-meta-data in a clean way.
 * It allows only specific sides of a cube map to be stored.
-* **And the important one**, it separates what the format for the data is from what the data in the format is.
+* **And the important one**, it separates _what the format for the data is_ from _what the data in the format is_.
 
 This last one is important in my opinion because the current plethora of pixel formats as specified by and Vulcan and DirectX is, well, a bit of a mess. It all happened when it became obvious that colour-space information as well as different data representations were needed. For example, look at the DGXI pixel formats for the BGR8 pixel format:
 ```
@@ -28,7 +28,7 @@ We now have 4x as many formats as needed and yet they're all 4 components of 8 b
 2) How the data is represented (e.g. UNORM, SIGNED/UNSIGNED, FLOAT etc).
 3) How the data is encoded (pixel format).
 
-These should be kept separate to avoid confusion and the necessity for boiler-plate code that has to separate this information from the large number of traditional pixel formats. This is what the PVR-spec does. In particular they have:
+These are independant and should be kept separate to avoid confusion and the necessity for boiler-plate code that has to extract this information from the large number of traditional pixel formats. This is what the PVR-spec does. In particular PVR files have:
 * A field for the (pixel) format (BC7,ACTC4x4,etc)
 * A field for the colour-space (linear RGB or sRGB), and
 * A field for the data-type (Unsigned Integer Normalised, Signed Integer Normalised, Unsigned Integer, Signed Integer, Float, etc).
