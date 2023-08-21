@@ -2,15 +2,13 @@ _Tacent View_ does not (yet) support Imagination Technologies' PVR textures. I'd
 
 I'm not particularly familiar with this format, but the specification is public. I've included a pdf below just in case the _official_ link ever changes. These documents are for V3 of the specification, which I believe to be current.
 
-[PVR_File_Format_Specification](https://github.com/bluescan/tacentview/files/12389098/PVR_File_Format_Specification.pdf)
-
-[Official Specification](https://imagination-technologies-cloudfront-assets.s3.eu-west-1.amazonaws.com/website-files/documents/PVR+File+Format.Specification.pdf)
+Local: [PVR V3 Specification](https://github.com/bluescan/tacentview/files/12389098/PVR_File_Format_Specification.pdf)
+Official: [PVR V3 Specification](https://imagination-technologies-cloudfront-assets.s3.eu-west-1.amazonaws.com/website-files/documents/PVR+File+Format.Specification.pdf)
 
 For reference here is the legacy V1/V2 specification. There is no plan to support the legacy versions, but they are useful so we can detect a legacy pvr file properly and output an appropriate warning.
 
-[PVR_File_Format_Specification_Legacy](https://github.com/bluescan/tacentview/files/12393906/PVR_File_Format_Specification_Legacy.pdf)
-
-[Official Legacy Specification](http://powervr-graphics.github.io/WebGL_SDK/WebGL_SDK/Documentation/Specifications/PVR%20File%20Format.Specification.Legacy.pdf)
+Local: [PVR Legacy Specification](https://github.com/bluescan/tacentview/files/12393906/PVR_File_Format_Specification_Legacy.pdf)
+Official: [PVR Legacy Specification](http://powervr-graphics.github.io/WebGL_SDK/WebGL_SDK/Documentation/Specifications/PVR%20File%20Format.Specification.Legacy.pdf)
 
 The [PVR SDK](https://github.com/powervr-graphics/Native_SDK) is MIT licensed.
 
