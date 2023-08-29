@@ -1,11 +1,11 @@
-_Tacent View_ does not (yet) support Imagination Technologies' PVR textures. I'd like this to change for a number of reasons.
+_Tacent View_ does not (yet) support Imagination Technologies' PVR textures. It's still undecided whether to try to support them.
 
 I'm not particularly familiar with this format, but the specification is public. I've included a pdf below just in case the _official_ link ever changes. These documents are for V3 of the specification, which I believe to be current.
 
 Local: [PVR V3 Specification](https://github.com/bluescan/tacentview/files/12389098/PVR_File_Format_Specification.pdf)
 Official: [PVR V3 Specification](https://imagination-technologies-cloudfront-assets.s3.eu-west-1.amazonaws.com/website-files/documents/PVR+File+Format.Specification.pdf)
 
-For reference here is the legacy V1/V2 specification. There is no plan to support the legacy versions, but they are useful so we can detect a legacy pvr file properly and output an appropriate warning.
+For reference here is the legacy V1/V2 specification.
 
 Local: [PVR Legacy Specification](https://github.com/bluescan/tacentview/files/12393906/PVR_File_Format_Specification_Legacy.pdf)
 Official: [PVR Legacy Specification](http://powervr-graphics.github.io/WebGL_SDK/WebGL_SDK/Documentation/Specifications/PVR%20File%20Format.Specification.Legacy.pdf)
@@ -37,6 +37,12 @@ These are independant and should be kept separate to avoid confusion and boiler-
 * A field for the colour-space (linear RGB or sRGB), and
 * A field for the data-type (Unsigned Integer Normalised, Signed Integer Normalised, Unsigned Integer, Signed Integer, Float, etc).
 
-Of course the format isn't perfect. The idea of a colour-profile rather than just a colour-space with two options (sRGB or Linear) would be a possible improvement -- not all pixel-data falls nicely into those two categories -- especially when more than 3 channels are encoded.
+Of course the container format isn't perfect. The idea of a colour-profile rather than just a colour-space with two options (sRGB or Linear) would be a possible improvement -- not all pixel-data falls nicely into those two categories -- especially when more than 3 channels are encoded.
 
-If _Tacent View_ did support PVR, it _might_ be the first viewer to robustly support ktx/ktx2, dds (with the ASTC extensions), and PVR texture containers all in one viewer.
+There are also a few issues in supporting PVRTC. Container file-format aside, the actual PVR pixel formats are a bit problematic (and it doesn't make much sense to support the PVR container format if it can't support the PVRTC pixel formats). Basically PVRTC comes in 2 flavours: the original PVRTC1 pixel format that supports 2 and 4 bpp, and the 'newer' (can't find exact release date) PVRTC2 (AKA PVRTCII) format that also supports 2 and 4 bpp. Further for both PVRTC1 and PVRTC2 there are 6 and 8 bpp HDR formats. The issues are:
+
+* There is no specification, implementation, or information for any of the PVR HDR formats (PVRTC1 6bpp HDR, PVRTC1 8bpp HDR, PVRTC2 6bpp HDR, PVRTC2 8bpp HDR). The closed-source PVRTexTool can generate and load them, but that doesn't help much.
+* There appears to be no software decode implementations (C or C++ or any high-level language) available for PVRTC2 (as of 2023.08.29). If you think you found one, you didn't. Things labeled PVRTC2 on the web are usually badly named implementations for PVRTC1 2BPP.
+* The software decoder in the SDK is only for PVRTC1 2bpp and 4bpp. No HDR. No PVRTC2. This means we'd have to either a) rely on GPU support which isn't great for a texture viewer, or b) implement it ourselves... which is no small time commitment. 
+
+In short, PVRTC2 is a bit more 'closed' conpared to other available formats like ASTC.
