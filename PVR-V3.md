@@ -39,10 +39,15 @@ These are independant and should be kept separate to avoid confusion and boiler-
 
 Of course the container format isn't perfect. The idea of a colour-profile rather than just a colour-space with two options (sRGB or Linear) would be a possible improvement -- not all pixel-data falls nicely into those two categories -- especially when more than 3 channels are encoded.
 
-There are also a few issues in supporting PVRTC. Container file-format aside, the actual PVR pixel formats are a bit problematic (and it doesn't make much sense to support the PVR container format if it can't support the PVRTC pixel formats). Basically PVRTC comes in 2 flavours: the original PVRTC1 pixel format that supports 2 and 4 bpp, and the 'newer' (can't find exact release date) PVRTC2 (AKA PVRTCII) format that also supports 2 and 4 bpp. Further for both PVRTC1 and PVRTC2 there are 6 and 8 bpp HDR formats. The issues are:
+There are also a few issues in supporting PVRTC. Container file-format aside, the actual PVR pixel formats are a bit problematic (and it doesn't make much sense to support the PVR container format if it can't support the PVRTC pixel formats). Basically PVRTC comes in 2 flavours: the original PVRTC pixel format that supports 2 and 4 bpp, and the 'newer' (can't find exact release date) PVRTC2 (AKA PVRTCII) format that also supports 2 and 4 bpp. Further for both PVRTC and PVRTC2 there are 6 and 8 bpp HDR formats. The issues are:
 
-* There is no specification, implementation, or information for any of the PVR HDR formats (PVRTC1 6bpp HDR, PVRTC1 8bpp HDR, PVRTC2 6bpp HDR, PVRTC2 8bpp HDR). The closed-source PVRTexTool can generate and load them, but that doesn't help much.
-* There appears to be no software decode implementations (C or C++ or any high-level language) available for PVRTC2 (as of 2023.08.29). If you think you found one, you didn't. Things labeled PVRTC2 on the web are usually badly named implementations for PVRTC1 2BPP.
-* The software decoder in the SDK is only for PVRTC1 2bpp and 4bpp. No HDR. No PVRTC2. This means we'd have to either a) rely on GPU support which isn't great for a texture viewer, or b) implement it ourselves... which is no small time commitment. 
+* There is no specification, implementation, or information for any of the PVR HDR formats (PVRTC 6bpp HDR, PVRTC 8bpp HDR, PVRTC2 6bpp HDR, PVRTC2 8bpp HDR). The closed-source PVRTexTool can generate and load them, but that doesn't help much.
+* There appears to be no software decode implementations (C or C++ or any high-level language) available for PVRTC2 (as of 2023.08.29). If you think you found one, you didn't. Things labeled PVRTC2 on the web are usually badly named implementations for PVRTC 2BPP.
+* The software decoder in the SDK is only for PVRTC 2bpp and 4bpp. No HDR. No PVRTC2. This means we'd have to either a) rely on GPU support which isn't great for a texture viewer, or b) implement it ourselves... which is no small time commitment.
+* Even if we were to implement PVRTC2 ourselves, the only 'official' specification I can find is [pvrtc-and-texture-compression-user-guide](https://imgtec.eetrend.com/sites/imgtec.eetrend.com/files/download/201712/10872-31543-pvrtc-and-texture-compression-user-guide.pdf) and it is missing some vital information -- like exactly how the modulation indexes are to be interpreted when the local-palette and hard flags are set.
 
-In short, PVRTC2 is a bit more 'closed' conpared to other available formats like ASTC.
+In short, PVRTC2 is a bit more 'closed' compared to other available formats like ASTC. The current set of resources describing it in detail (as of 2023.9.2) are included here for future reference:
+
+* Local: [PVRTC User Guide PDF](https://github.com/bluescan/tacentview/files/12503454/pvrtc-and-texture-compression-user-guide.pdf) External: [PVRTC User Guide PDF](https://imgtec.eetrend.com/sites/imgtec.eetrend.com/files/download/201712/10872-31543-pvrtc-and-texture-compression-user-guide.pdf)
+* 
+
