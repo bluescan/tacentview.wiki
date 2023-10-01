@@ -20,7 +20,7 @@ This page is here so I don't forget the commands needed to build and distribute 
 * snapcraft export-login snapcraftcreds
 * export SNAPCRAFT_STORE_CREDENTIALS=$(cat snapcraftcreds)
 * snapcraft login
-* snapscraft upload --release=edge tacentview_1.0.29_amd64.snap
+* snapcraft upload --release=edge tacentview_1.0.29_amd64.snap
 
 Then manage it from the snap store.
 
