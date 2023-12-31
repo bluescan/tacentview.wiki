@@ -51,3 +51,56 @@ In short, PVRTC2 is a bit more 'closed' compared to other available formats like
 
 * Local: [PVRTC User Guide PDF](https://github.com/bluescan/tacentview/files/12503454/pvrtc-and-texture-compression-user-guide.pdf) External: [PVRTC User Guide PDF](https://imgtec.eetrend.com/sites/imgtec.eetrend.com/files/download/201712/10872-31543-pvrtc-and-texture-compression-user-guide.pdf)
 * Local : [Texture Compression Techniques PDF](https://github.com/bluescan/tacentview/files/12503499/Texture.Compression.Techniques.pdf) External: [Texture Compression Techniques](http://sv-journal.org/2014-1/06/en/index.php?lang=en#7-3). This has some potential information regarding the 'hard' flag and palette lookup mode, but I _think_ it misinterprets how the 4x4 blocks are overlaid on the image pixels. I _believe_ the PVRTC decompress code that is available will go across the first row with the 4x4 block halfway through the top edge (index starts at -1). This means there is no (2,2) offset as described in the report. Basically all 4x4 texel-decodes straddle 4 PVRTC blocks (P, Q, R, and S). This also means 4 blocks is _not_ good enough to decode a 5x5 areas, as the right and bottom texels in a 5x5 should be getting two of their A/B colours from the next right and lower blocks. In any case, this document may be of help for the alpha computation and the palette lookup for PVRTC2. 
+
+**RGBM and RGBD**
+
+This was taken from [iwasbeingirony](https://iwasbeingirony.blogspot.com/2010/06/difference-between-rgbm-and-rgbd.html). Needed a reference regarding these HDR formats that is easy to understand.
+
+*START OF COPY*
+
+RGBM is an 8bit RGBA format, where Alpha is sacrificed to store a shared multiplier.
+Decoding RGBM:
+```
+float3 DecodeRGBM(float4 rgbm)
+{
+    return rgbm.rgb * (rgbm.a * MaxRange);
+}
+```
+This produces a range of 0 to MaxRange.
+
+Assuming MaxRange is 65025,
+When M=1,   the range is 0,  1,  2,  3 ... 255,
+When M=2,   the range is 0,  2,  4,  6 ... 510,
+When M=3,   the range is 0,  3,  6,  9 ... 765,
+When M=255, the range is 0,255,510,765 ... 65025.
+
+Encoding RGBM:
+```
+float4 EncodeRGBM(float3 rgb)
+{
+    float maxRGB = max(rgb.x,max(rgb.g,rgb.b));
+    float M =      maxRGB / MaxRange;
+    M =            ceil(M * 255.0) / 255.0;
+    return float4(rgb / (M * MaxRange), M);
+}
+```
+RGBD follows the same rules as RGBM, however it stores a divider in Alpha, instead of a Multiplier.
+Decoding RGBD:
+```
+float3 DecodeRGBD(float4 rgbd)
+{
+    return rgbd.rgb * ((MaxRange / 255.0) / rgbd.a);
+}
+```
+Encoding RGBD:
+```
+float4 EncodeRGBD(float3 rgb)
+{
+    float maxRGB = max(rgb.x,max(rgb.g,rgb.b));
+    float D      = max(MaxRange / maxRGB, 1);
+    D            = saturate(floor(D) / 255.0);
+    return float4(rgb.rgb * (D * (255.0 / MaxRange)), D);
+}
+```
+As can be seen, RGBD is a bit more complex in both the encode and the decode. The encode is trickier, as RGBD is a bit more sensitive to values outside of {0,MaxRange}.
+*END OF COPY*
