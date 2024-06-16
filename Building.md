@@ -1,4 +1,4 @@
-## windows
+## Windows
 
 Building on Windows is tested with the Visual Studio 2022 MSVC compiler (choose the C++ workflow when installing). You will need to install git. Optionally you may want to use VSCode with the CMake Tools extension to build. To build from the Visual Studio x64 Command Prompt:
 
@@ -10,6 +10,16 @@ cmake --build . --config Release --target install
 ```
 
 The install target will also package a zip file with all required content. This is done by an install step using a powershell script.
+
+## Windows with WSL 2
+
+The Windows Subsystem for Linux version 2 supports GUI applications right out of the box. This allows you to easily build and debug both Windows and Linux builds straight from VSCode with the CMake extension. The only wrinkle is that by default you will be logged-in as root from VSCode/CMakeTools, which doesn't support GUI apps. We will fix that. Also note there is no need to partition your drive -- you can use the same location you cloned the repo to since WSL2 has access to your Windows drives.
+
+Prerequisites:
+* Install WSL2 in windows. If already installed you may need to update to latest. In a PowerShell windows (run as Administrator) type `wsl --install`. If you are updating type `wsl --update`. Next restart WSL2 by typing `wsl --shutdown`.
+
+
+
 
 ## ubuntu
 
