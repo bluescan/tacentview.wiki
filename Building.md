@@ -19,16 +19,16 @@ The Windows Subsystem for Linux version 2 supports GUI applications right out of
 Prerequisites:
 * Install WSL2 in Windows. If already installed you may need to update to latest. In a PowerShell windows (run as Administrator) type `wsl --install`. If you are updating type `wsl --update`. Next restart WSL2 by typing `wsl --shutdown`.
 * Create a non-root user. Open bash (Search for Ubuntu in the Windows start menu). Type `sudo adduser yourusername`. Make the password something memorable. I used `yourusername`. Close bash after success.
-* Set default WSL2 user. Since the WSL extension in vscode just launches WSL, we need it to use our non-root user so GUI apps will work. In the PowerShell window type `wsl --status'. You should see the default version as 2 and the distribution name something like `Ubuntu-22.04`. Next type `ubuntu2204 config --default-user yourusername`. I'm not quite sure how the mapping from `Ubuntu-22.04` gets to `ubuntu2204` but just try removing the non-alphanumeric characters and lower-casing it. You can always start typing 'ubun' and hit TAB for command completion.
+* Set default WSL2 user. Since the WSL extension in vscode just launches WSL, we need it to use our non-root user so GUI apps will work. In the PowerShell window type `wsl --status`. You should see the default version as 2 and the distribution name something like `Ubuntu-22.04`. Next type `ubuntu2204 config --default-user yourusername`. I'm not quite sure how the mapping from `Ubuntu-22.04` gets to `ubuntu2204` but just try removing the non-alphanumeric characters and lower-casing it. You can always start typing 'ubun' and hit TAB for command completion.
 
 Setting up vscode for WSL:
 * Install vscode, Visual Studio Community, cmake, and your favourite Git client (I like SmartGit). Clone Tacent View to a local folder.
 * Open vscode and install the following extensions: `C/C++` from Microsoft, `CMake Tools` from Microsoft, `WSL` from Microsoft. I also have optional extensions: `Better C++ Syntax` from Jeff Hykin, `Bookmarks` from Alessandro Fragnani, `C/C++ Extension Pack` from Microsoft, `C/C++ Themes` from Microsoft, and `Hex Editor` from Microsoft.
 * At the bottom-left of vscode there is a little `Open Remote Window` button. Click it and choose `Connect to WSL`.
-* Open the Tacent View folder you cloned. It will be in /mnt/d/ClonedDir/ or wherever you cloned it (here d meand D: drive). It will configure for Linux because the WSL extension is connecting vscode through WSL.
-* Hit F7 to build and F5 to run. An X11 window will pop up with Tacent View running!
+* Open the Tacent View folder you cloned. It will be in `/mnt/d/ClonedDir/` or wherever you cloned it (here d means D: drive). It will configure for Linux because the WSL extension is connecting vscode to WSL.
+* Hit F7 to build and F5 to run. An X11 window will pop up with Tacent View running. All inside of Windows!
 
-You can skip the `Open Remote Window` in the future since vscode remembers it in your recent folders list. Of course don't use it if you just want to build for Windows.
+You can skip the `Open Remote Window` in the future since vscode remembers it in your recent folders list. Of course don't use it if you just want to build for Windows. Opening a Windows folder in vscode will show up in the recent folders list as a separate entry to the WSL folder even though they are the same physical location. This is great as it makes switching platforms super-easy.
 
 
 ## Ubuntu
