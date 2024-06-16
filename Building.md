@@ -11,17 +11,27 @@ cmake --build . --config Release --target install
 
 The install target will also package a zip file with all required content. This is done by an install step using a powershell script.
 
+
 ## Windows with WSL 2
 
 The Windows Subsystem for Linux version 2 supports GUI applications right out of the box. This allows you to easily build and debug both Windows and Linux builds straight from VSCode with the CMake extension. The only wrinkle is that by default you will be logged-in as root from VSCode/CMakeTools, which doesn't support GUI apps. We will fix that. Also note there is no need to partition your drive -- you can use the same location you cloned the repo to since WSL2 has access to your Windows drives.
 
 Prerequisites:
-* Install WSL2 in windows. If already installed you may need to update to latest. In a PowerShell windows (run as Administrator) type `wsl --install`. If you are updating type `wsl --update`. Next restart WSL2 by typing `wsl --shutdown`.
+* Install WSL2 in Windows. If already installed you may need to update to latest. In a PowerShell windows (run as Administrator) type `wsl --install`. If you are updating type `wsl --update`. Next restart WSL2 by typing `wsl --shutdown`.
+* Create a non-root user. Open bash (Search for Ubuntu in the Windows start menu). Type `sudo adduser yourusername`. Make the password something memorable. I used `yourusername`. Close bash after success.
+* Set default WSL2 user. Since the WSL extension in vscode just launches WSL, we need it to use our non-root user so GUI apps will work. In the PowerShell window type `wsl --status'. You should see the default version as 2 and the distribution name something like `Ubuntu-22.04`. Next type `ubuntu2204 config --default-user yourusername`. I'm not quite sure how the mapping from `Ubuntu-22.04` gets to `ubuntu2204` but just try removing the non-alphanumeric characters and lower-casing it. You can always start typing 'ubun' and hit TAB for command completion.
+
+Setting up vscode for WSL:
+* Install vscode, Visual Studio Community, cmake, and your favourite Git client (I like SmartGit). Clone Tacent View to a local folder.
+* Open vscode and install the following extensions: `C/C++` from Microsoft, `CMake Tools` from Microsoft, `WSL` from Microsoft. I also have optional extensions: `Better C++ Syntax` from Jeff Hykin, `Bookmarks` from Alessandro Fragnani, `C/C++ Extension Pack` from Microsoft, `C/C++ Themes` from Microsoft, and `Hex Editor` from Microsoft.
+* At the bottom-left of vscode there is a little `Open Remote Window` button. Click it and choose `Connect to WSL`.
+* Open the Tacent View folder you cloned. It will be in /mnt/d/ClonedDir/ or wherever you cloned it (here d meand D: drive). It will configure for Linux because the WSL extension is connecting vscode through WSL.
+* Hit F7 to build and F5 to run. An X11 window will pop up with Tacent View running!
+
+You can skip the `Open Remote Window` in the future since vscode remembers it in your recent folders list. Of course don't use it if you just want to build for Windows.
 
 
-
-
-## ubuntu
+## Ubuntu
 
 Building for Ubuntu is tested with Clang 13 and GCC 11.2 (and is known to work with more recent releases). CMake and Git are required. Ninja is suggested but optional. The 'Software and Updates' app allows you to manage (add and remove) repositories or use the command line:
 ```
@@ -51,3 +61,10 @@ ninja install
 ```
 
 Then a deb file with all required content will be generated.
+
+
+## CMake Tools Extension Notes
+
+By default switching configurations uses the same default `build` folder which slows things down if you need to switch from Debug to Release or from Windows to Linux since it needs to reconfigure each time. To avoid this and have a different build folder for each one, go to the CMake Tools extension settings in vscode and find `Cmake: Build Directory` and set it to something like `${workspaceFolder}/build_${buildKitTargetOs}_${buildKitTargetArch}_${variant:buildType}`. This will make CMake generate folders with names like `build_linux_x64_debug`, `build_linux_x64_release`, `build_win32_x64_debug`, and `build_win32_x64_release`. Switching will become fast. This is a local setting and not in source control.
+
+To make hitting F5 work without having to edit launch.json every time (this file is in source control), the `program` to launch line has been changed to `"program": "${command:cmake.buildDirectory}/ViewerInstall/tacentview"` for each configuration (`tacentview.exe` for the Windows cppvsdbg configuration). You can now launch using the correct debugger for whatever platform/configuration you built. There is no need to do anything here as the json is in Github.
