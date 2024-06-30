@@ -10,6 +10,10 @@ This page is here so I don't forget the commands needed to build and distribute 
 * cmake .. -GNinja -DPACKAGE_DEB=True
 * ninja install
 
+## Installing deb file for Ubuntu/Debian etc
+* Install: sudo apt install ./tacentview_1.0-44.deb
+* Uninstall: sudo apt remove tacentview
+
 ## Creating a snap and uploading to store
 * cd Linux/snapcraft
 * snapcraft clean tacentview    // without tacentview an entire VM image is DLed.
