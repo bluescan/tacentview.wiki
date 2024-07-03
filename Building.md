@@ -43,6 +43,7 @@ sudo apt-get install clang               # The compiler. Optional if not using G
 sudo apt-get install lldb                # The debugger. Optional if not using GCC.
 sudo apt-get install cmake               # CMake.
 sudo apt-get install ninja-build         # Ninja build system.
+sudo apt-get install libx11-dev          # At least Mint needs this.
 sudo update-alternatives --config c++    # Choose clang. Optional if not using GCC.
 sudo update-alternatives --config cc     # Choose clang. Optional if not using GCC.
 ```
