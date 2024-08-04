@@ -20,6 +20,8 @@ Prerequisites:
 * Install WSL2 in Windows. If already installed you may need to update to latest. In a PowerShell windows (run as Administrator) type `wsl --install`. If you are updating type `wsl --update`. Next restart WSL2 by typing `wsl --shutdown`.
 * Create a non-root user. Open bash (Search for Ubuntu in the Windows start menu). Type `sudo adduser yourusername`. Make the password something memorable. I used `yourusername`. Close bash after success.
 * Set default WSL2 user. Since the WSL extension in vscode just launches WSL, we need it to use our non-root user so GUI apps will work. In the PowerShell window type `wsl --status`. You should see the default version as 2 and the distribution name something like `Ubuntu-22.04`. Next type `ubuntu2204 config --default-user yourusername`. I'm not quite sure how the mapping from `Ubuntu-22.04` gets to `ubuntu2204` but just try removing the non-alphanumeric characters and lower-casing it. You can always start typing 'ubun' and hit TAB for command completion.
+* It can be handy to give your new user sudo powers. Launch WSL as root from a windows command prompt: `wsl --user root`. Then type `sudo usermod -a -G sudo yourusername`. Finally type `groups yourusername` to confirm the user is in the sudo group.
+* You may need to update the CMAKE version. The easiest is to use kitware's APT repositories as detailed here: https://askubuntu.com/questions/355565/how-do-i-install-the-latest-version-of-cmake-from-the-command-line
 
 Setting up vscode for WSL:
 * Install vscode, Visual Studio Community, cmake, and your favourite Git client (I like SmartGit). Clone Tacent View to a local folder.
