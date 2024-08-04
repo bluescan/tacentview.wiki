@@ -21,7 +21,19 @@ Prerequisites:
 * Create a non-root user. Open bash (Search for Ubuntu in the Windows start menu). Type `sudo adduser yourusername`. Make the password something memorable. I used `yourusername`. Close bash after success.
 * Set default WSL2 user. Since the WSL extension in vscode just launches WSL, we need it to use our non-root user so GUI apps will work. In the PowerShell window type `wsl --status`. You should see the default version as 2 and the distribution name something like `Ubuntu-22.04`. Next type `ubuntu2204 config --default-user yourusername`. I'm not quite sure how the mapping from `Ubuntu-22.04` gets to `ubuntu2204` but just try removing the non-alphanumeric characters and lower-casing it. You can always start typing 'ubun' and hit TAB for command completion.
 * It can be handy to give your new user sudo powers. Launch WSL as root from a windows command prompt: `wsl --user root`. Then type `sudo usermod -a -G sudo yourusername`. Finally type `groups yourusername` to confirm the user is in the sudo group.
-* You may need to update the CMAKE version. The easiest is to use kitware's APT repositories as detailed here: https://askubuntu.com/questions/355565/how-do-i-install-the-latest-version-of-cmake-from-the-command-line
+* You may need to update the CMAKE version. The easiest is to use kitware's APT repositories as detailed here: https://askubuntu.com/questions/355565/how-do-i-install-the-latest-version-of-cmake-from-the-command-line. The commands are essentially these:
+```
+cmake --version
+sudo apt remove --purge --auto-remove cmake
+sudo apt update
+sudo apt install -y software-properties-common lsb-release
+sudo apt clean all
+wget -O - https://apt.kitware.com/keys/kitware-archive-latest.asc 2>/dev/null | gpg --dearmor - | sudo tee /etc/apt/trusted.gpg.d/kitware.gpg >/dev/null
+sudo apt-add-repository "deb https://apt.kitware.com/ubuntu/ $(lsb_release -cs) main"
+sudo apt update
+sudo apt install cmake
+cmake --version
+```
 
 Setting up vscode for WSL:
 * Install vscode, Visual Studio Community, cmake, and your favourite Git client (I like SmartGit). Clone Tacent View to a local folder.
