@@ -1,8 +1,9 @@
 This page is here so I don't forget the commands needed to build and distribute a new _Tacent View_ release. It's a guide rather than precice steps, plus a few command lines that often need slight tweaks.
 
 ## Packaging zip for windows
-* Open in vscode. Configure for Release. Build the Install target.
-* Command line
+* Open in vscode. Configure for Release.
+* Add PACKAGE_PORTABLE to cmake arguments in cmaketools.
+* Build the Install target. A portable zip will be created for you.
 
 ## Packaging deb file for Ubuntu/Debian etc
 * mkdir builddeb
@@ -45,5 +46,5 @@ The Software and Updates app allows you to manage (and disable) repositories.
 * sudo add-apt-repository ppa:eugenesan/ppa # Adds a repo
 * sudo add-apt-repository --remove ppa:eugenesan/ppa # Removes a repo
 
-To use WSL and allow it to create a deb file:
+To use WSL2 and allow it to create a deb file:
 * sudo update-alternatives --set fakeroot /usr/bin/fakeroot-tcp
