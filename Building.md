@@ -34,6 +34,7 @@ sudo apt update
 sudo apt install cmake
 cmake --version
 ```
+You may need to 'sudo apt install wget' and to update the snap VM's CMAKE you would need run snapcraft --debug to bring up a shell.
 
 Setting up vscode for WSL:
 * Install vscode, Visual Studio Community, cmake, and your favourite Git client (I like SmartGit). Clone Tacent View to a local folder.
