@@ -2,7 +2,7 @@ This page is here so I don't forget the commands needed to build and distribute 
 
 ## Packaging zip for windows
 * Open in vscode. Configure for Release.
-* Add PACKAGE_PORTABLE to cmake configure args in cmaketools.
+* Add -DPACKAGE_PORTABLE=ON to cmake configure args in cmaketools.
 * Build the Install target. A portable zip will be created for you.
 
 ## Packaging deb file for Ubuntu/Debian etc
