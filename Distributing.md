@@ -15,6 +15,12 @@ This page is here so I don't forget the commands needed to build and distribute 
 * Install: sudo apt install ./tacentview_1.0-44.deb
 * Uninstall: sudo apt remove tacentview
 
+## EXPERIMENTAL Creating a Nix package.
+* mkdir buildnix
+* cd buildnix
+* cmake .. -GNinja -DPACKAGE_NIX=True
+* ninja install
+
 ## Creating a snap and uploading to store
 * cd Linux/snapcraft
 * snapcraft clean tacentview    // without tacentview an entire VM image is DLed.
