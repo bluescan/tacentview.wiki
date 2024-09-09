@@ -15,6 +15,7 @@ This page is here so I don't forget the commands needed to build and distribute 
 * cd builddeb
 * cmake .. -GNinja -DPACKAGE_DEB=True
 * ninja install
+
 Deb builds use XDG to determine asset, config, and cache locations. The PACKAGE_DEB
 will make `ninja install` create the .deb file for you.
 
