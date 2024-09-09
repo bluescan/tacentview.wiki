@@ -1,25 +1,34 @@
 This page is here so I don't forget the commands needed to build and distribute a new _Tacent View_ release. It's a guide rather than precice steps, plus a few command lines that often need slight tweaks.
 
-## Packaging zip for windows
-* Open in vscode. Configure for Release.
+## Packaging a portable zip for Windows
+* In Windows open in vscode. Configure for Release.
 * Add -DPACKAGE_PORTABLE=ON to cmake configure args in cmaketools.
 * Build the Install target. A portable zip will be created for you.
+
+## Packaging a portable tgz for Linux
+* In Linux open in vscode. Configure for Release.
+* Add -DPACKAGE_PORTABLE=ON to cmake configure args in cmaketools.
+* Build the Install target. A portable tgz will be created for you.
 
 ## Packaging deb file for Ubuntu/Debian etc
 * mkdir builddeb
 * cd builddeb
 * cmake .. -GNinja -DPACKAGE_DEB=True
 * ninja install
+Deb builds use XDG to determine asset, config, and cache locations. The PACKAGE_DEB
+will make `ninja install` create the .deb file for you.
 
 ## Installing deb file for Ubuntu/Debian etc
 * Install: sudo apt install ./tacentview_1.0-44.deb
 * Uninstall: sudo apt remove tacentview
 
-## EXPERIMENTAL Creating a Nix package.
+## Creating a Nix package.
 * mkdir buildnix
 * cd buildnix
 * cmake .. -GNinja -DPACKAGE_NIX=True
 * ninja install
+Nix builds use XDG to determine asset, config, and cache locations. The PACKAGE_NIX
+does not actually create the Nix package, it just configures the executable properly.
 
 ## Creating a snap and uploading to store
 * cd Linux/snapcraft
@@ -34,6 +43,15 @@ This page is here so I don't forget the commands needed to build and distribute 
 * snapcraft upload --release=edge tacentview_1.0.29_amd64.snap
 
 Then manage it from the snap store.
+
+## Developing in Windows or Linux
+* Open in vscode. Configure for Release or Debug.
+* Add -DPACKAGE_DEV=ON to cmake configure args in cmaketools.
+* Build the Install target.
+* Press F5 to debug and run.
+The PACKAGE_DEV means keep the files as loose rather than bundling them. The directory structure
+matches portable in that everything is relative to the executable. This stops development from
+interfering with and installations.
 
 ## Setting Up Ubuntu
 * sudo apt-get update
