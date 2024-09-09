@@ -1,6 +1,16 @@
 ## Windows
 
-Building on Windows is tested with the Visual Studio 2022 MSVC compiler (choose the C++ workflow when installing). You will need to install git. Optionally you may want to use VSCode with the CMake Tools extension to build. To build from the Visual Studio x64 Command Prompt:
+Building on Windows is tested with the Visual Studio 2022 MSVC compiler (choose the C++ workflow when installing). You will need to install git. The easiest is to use VSCode with the CMake Tools extension to build.
+
+* Open in vscode. Configure for Release or Debug.
+* Add -DPACKAGE_DEV=ON to cmake configure args in cmaketools.
+* Build the Install target.
+* Press F5 to debug and run.
+The PACKAGE_DEV means keep the files as loose rather than bundling them. The directory structure
+matches portable in that everything is relative to the executable. This stops development from
+interfering with and installations.
+
+Optionally, to build from the Visual Studio x64 Command Prompt:
 
 ```
 mkdir build
@@ -9,8 +19,7 @@ cmake .. -G"Visual Studio 17 2022" -Ax64
 cmake --build . --config Release --target install
 ```
 
-The install target will also package a zip file with all required content. This is done by an install step using a powershell script.
-
+To create a portable zip package see https://github.com/bluescan/tacentview/wiki/Distributing
 
 ## Windows with WSL 2
 
