@@ -7,7 +7,7 @@ This page is here so I don't forget the commands needed to build and distribute 
 
 ## Packaging a portable tgz for Linux
 * In Linux open in vscode. Configure for Release.
-* Add -DPACKAGE_PORTABLE=ON to cmake configure args in cmaketools.
+* Change -DPACKAGE_DEV=ON to -DPACKAGE_PORTABLE=ON in the cmake configure args in cmaketools.
 * Build the Install target. A portable tgz will be created for you.
 
 ## Packaging deb file for Ubuntu/Debian etc
