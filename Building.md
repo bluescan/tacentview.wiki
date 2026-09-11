@@ -1,6 +1,6 @@
 ## Windows
 
-Building on Windows is tested with the Visual Studio 2022 MSVC compiler (choose the C++ workflow when installing). You will need to install git. The easiest is to use VSCode with the CMake Tools extension to build.
+Building on Windows is tested with the Visual Studio 2026 MSVC compiler (choose the C++ workflow when installing). You will need to install git. The easiest is to use VSCode with the CMake Tools extension to build.
 
 * Open in vscode. Configure for Release or Debug.
 * Add -DPACKAGE_DEV=ON to cmake configure args in cmaketools.
@@ -17,6 +17,14 @@ mkdir build
 cd build
 cmake .. -G"Visual Studio 17 2022" -Ax64
 cmake --build . --config Release --target install
+```
+
+You may also use the Ninja generator. These are both available after installing Visual Studio.
+```
+mkdir buildninja
+cd buildninja
+cmake .. -GNinja
+ninja install
 ```
 
 To create a portable zip package see https://github.com/bluescan/tacentview/wiki/Distributing
