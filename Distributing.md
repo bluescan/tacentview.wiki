@@ -33,15 +33,15 @@ does not actually create the Nix package, it just configures the executable prop
 
 ## Creating a snap and uploading to store
 * cd Linux/snapcraft
-* snapcraft clean tacentview    // without tacentview an entire VM image is DLed.
-* snapcraft
+* snapcraft clean tacentview    // without tacentview an entire VM image is DLed. It doesn't take long.
+* snapcraft pack
 * sudo snap install --dangerous tacentview.snap    // To Test.
 * sudo snap remove tacentview // To remove above.
 
-* snapcraft export-login snapcraftcreds
-* export SNAPCRAFT_STORE_CREDENTIALS=$(cat snapcraftcreds)
+* // snapcraft export-login snapcraftcreds
+* // export SNAPCRAFT_STORE_CREDENTIALS=$(cat snapcraftcreds)
 * snapcraft login
-* snapcraft upload --release=edge tacentview_1.0.29_amd64.snap
+* snapcraft upload --release=edge tacentview_1.0.48_amd64.snap
 
 Then manage it from the snap store.
 
